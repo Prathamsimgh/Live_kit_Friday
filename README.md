@@ -86,3 +86,20 @@ docker compose up -d
 then point the agent at `ws://localhost:7880` with the dev
 credentials from `.env.example`. the containerised agent setup
 itself is still being ironed out.
+
+## latency budget
+
+the sub-second target only holds if every stage stays lean:
+
+| Stage | Budget |
+| --- | --- |
+| mic capture + LiveKit publish | ~50 ms |
+| speech-to-text | ~200 ms |
+| gemini reasoning | ~300 ms |
+| text-to-speech | ~200 ms |
+| LiveKit playout | ~50 ms |
+
+biggest lever is the reasoning step — keep the prompt short and stream
+the reply so TTS starts on the first chunk instead of waiting for the
+full response. measure each stage separately before tuning any one of
+them.

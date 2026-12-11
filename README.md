@@ -103,3 +103,17 @@ biggest lever is the reasoning step — keep the prompt short and stream
 the reply so TTS starts on the first chunk instead of waiting for the
 full response. measure each stage separately before tuning any one of
 them.
+
+## ports
+
+the local compose setup exposes the livekit server on:
+
+| Port | Protocol | Used for |
+| --- | --- | --- |
+| 7880 | tcp | http / websocket signalling — point `LIVEKIT_URL` here |
+| 7881 | tcp | webrtc media fallback when udp is blocked |
+| 7882 | udp | webrtc media, the normal path for audio/video |
+
+if the agent joins the room but no audio flows, udp 7882 is the first
+thing to check — a firewall eating it leaves signalling working and
+media silent.

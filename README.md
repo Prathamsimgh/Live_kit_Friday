@@ -117,3 +117,15 @@ the local compose setup exposes the livekit server on:
 if the agent joins the room but no audio flows, udp 7882 is the first
 thing to check — a firewall eating it leaves signalling working and
 media silent.
+
+## project layout
+
+| Path | What it is |
+| --- | --- |
+| `.env.example` | template for the agent's environment variables — copy to `.env` |
+| `docker-compose.yml` | throwaway local LiveKit server for development |
+| `README.md` | this file: setup, configuration, and troubleshooting |
+
+the agent code lands alongside these as it is written; for now the
+repo is the runnable shell — local server plus configuration — that
+the agent will plug into.

@@ -129,3 +129,14 @@ media silent.
 the agent code lands alongside these as it is written; for now the
 repo is the runnable shell — local server plus configuration — that
 the agent will plug into.
+
+## security notes
+
+- the dev credentials in `.env.example` (`devkey` / `secret`) are for
+  the local throwaway server only — never use them anywhere reachable
+  from outside your machine, and never reuse them on LiveKit Cloud.
+- real keys live in `.env`, which is git-ignored. if a real key ever
+  lands in a commit, rotate it first and clean history second —
+  deleting the line does not un-publish it.
+- treat `GEMINI_API_KEY` the same way: it is a billing credential,
+  not just a login, so a leaked key costs money until it is revoked.
